@@ -68,8 +68,6 @@ def _draw_text(cr: cairo.Context, shape: Shape) -> None:
 
 
 def draw_shape(cr: cairo.Context, shape: Shape) -> None:
-    if shape.kind == "crop":
-        return
     cr.save()
     alpha = HIGHLIGHTER_ALPHA if shape.kind == "highlighter" else 1.0
     cr.set_source_rgba(*shape.color, alpha)

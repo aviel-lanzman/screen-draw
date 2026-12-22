@@ -30,6 +30,12 @@ def test_mapping_round_trip_exact_values() -> None:
     assert geometry.to_image(fit, *geometry.to_view(fit, 37, 11)) == (37.0, 11.0)
 
 
+def test_to_view_adds_horizontal_offset() -> None:
+    fit = geometry.fit_transform(100, 200, 100, 100)
+    assert geometry.to_view(fit, 10, 10) == (30.0, 5.0)
+    assert geometry.to_image(fit, 30, 5) == (10.0, 10.0)
+
+
 def test_snap_45_horizontal_diagonal_vertical() -> None:
     assert geometry.snap_45((10, 10), (30, 11)) == pytest.approx((30.0004, 10), abs=0.1)
     x, y = geometry.snap_45((0, 0), (10, 8))

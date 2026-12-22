@@ -143,3 +143,17 @@ def test_png_bytes_round_trip() -> None:
 
     back = cairo.ImageSurface.create_from_png(io.BytesIO(data))
     assert (back.get_width(), back.get_height()) == (7, 3)
+
+
+def test_arrow_round_cap_does_not_poke_past_tip() -> None:
+    s = draw(Shape("arrow", ((2, 30), (56, 30)), RED, 6.0), 60, 60)
+    assert pixel(s, 58, 30) == WHITE
+
+
+def test_degenerate_ellipse_does_not_break_following_shapes() -> None:
+    surface = white_surface(40, 40)
+    cr = cairo.Context(surface)
+    flat = Shape("ellipse", ((5, 20), (35, 20)), RED, 2.0)
+    line = Shape("line", ((5, 10), (35, 10)), RED, 4.0)
+    render.draw_shapes(cr, (flat, line))
+    assert pixel(surface, 20, 10) == RED_PX
