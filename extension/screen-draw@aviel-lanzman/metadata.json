@@ -4,5 +4,6 @@
   "description": "Adds drawing to the built-in screenshot UI (Print Screen): pen, arrow, rectangle and highlighter. The saved screenshot contains the drawings.",
   "shell-version": [
     "50"
-  ]
+  ],
+  "url": "https://github.com/aviel-lanzman/screen-draw"
 }
