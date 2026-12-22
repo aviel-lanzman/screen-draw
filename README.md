@@ -1,43 +1,24 @@
-# screen-draw
+# Screen Draw
 
-צילום מסך ושרטוט עליו ל-GNOME/Wayland. Screenshot + annotate tool for GNOME on Wayland (Ubuntu).
+תוסף GNOME Shell 50 שמוסיף ציור לממשק הצילום המובנה (Print Screen): עט, חץ, מלבן וטוש.
+A GNOME Shell 50 extension that adds drawing to the built-in screenshot UI (Print Screen): pen, arrow, rectangle, highlighter. The saved screenshot contains the drawings.
 
 ## Install
-```
-./install.sh                         # launcher in ~/.local/bin + .desktop file
-./install.sh --shortcut '<Shift><Super>s'   # also add a GNOME keyboard shortcut (opt-in)
-```
-Needs python3-gi (GTK 4), pycairo and `wl-clipboard` (`wl-copy`).
+- From extensions.gnome.org (once published), or from a checkout: `extension/install.sh`.
+- On Wayland, log out and back in so the new extension is seen.
+- Enable: `gnome-extensions enable screen-draw@aviel-lanzman`.
 
 ## Use
-Run `screen-draw`: it captures the screen (xdg-desktop-portal, silent), shows it frozen.
-`screen-draw --image file.png` annotates an existing PNG.
+Press Print Screen, pick selection or screen mode, press the draw button in the panel, choose a tool and color, draw.
+Ctrl+Z removes the last stroke. Save or copy as usual: the drawings are included.
 
-| Key | Action |
-| --- | --- |
-| P H L A R E T C | pen, highlighter, line, arrow, rectangle, ellipse, text, crop |
-| Ctrl+Z / Ctrl+Shift+Z, Ctrl+Y | undo / redo |
-| Ctrl+S | save to `~/Pictures/Screenshots/screen-draw-YYYYmmdd-HHMMSS.png` and exit |
-| Ctrl+C | copy PNG to clipboard and exit |
-| Enter | save + copy + exit |
-| Esc | cancel |
-
-Shift while dragging a line or arrow snaps to 45 degrees. Text: click, type, Enter.
-The crop tool dims the outside; the output is cut to the last crop rectangle.
-
-Limits: multi-monitor is not handled (the whole capture is fitted into one window).
+## Limits
+- The selection cannot be resized while draw mode is on.
+- Window and screencast modes have no drawing.
 
 ## Develop
-`ruff check .`, `ruff format --check .`, `pytest -q tests`
+- Lint: `npx eslint extension/`
+- Tests: `node --test extension/tests/strokes.test.js extension/tests/saveFlow.test.js`
+- Package for extensions.gnome.org: `npm run pack` (writes `dist/`).
 
-## GNOME extension: draw in the built-in screenshot UI
-
-`extension/screen-draw@aviel-lanzman/` adds a draw mode to GNOME's own screenshot UI (Print Screen). Select an
-area as usual, press the draw button in the panel, pick pen / arrow / rectangle / highlighter and a color, draw
-(Ctrl+Z undoes the last stroke), then capture. GNOME saves the normal file in `~/Pictures/Screenshots` and the
-clipboard, with the drawings included. Draw mode is available for area and screen capture, not window or screen
-recording. Targets GNOME Shell 50.
-
-- Install: `extension/install.sh`, then log out and in, then `gnome-extensions enable screen-draw@aviel-lanzman`.
-- Lint: `npm install && npx eslint extension/`
-- Tests (stroke geometry): `node --test extension/tests/`
+License: GPL-2.0-or-later.
