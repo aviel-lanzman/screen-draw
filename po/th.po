@@ -1,0 +1,39 @@
+# Screen Draw translation: th
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: screen-draw\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Draw"
+msgstr "วาด"
+
+msgid "Pen"
+msgstr "ปากกา"
+
+msgid "Arrow"
+msgstr "ลูกศร"
+
+msgid "Rectangle"
+msgstr "สี่เหลี่ยมผืนผ้า"
+
+msgid "Highlighter"
+msgstr "ปากกาเน้นข้อความ"
+
+msgid "Red"
+msgstr "แดง"
+
+msgid "Yellow"
+msgstr "เหลือง"
+
+msgid "Green"
+msgstr "เขียว"
+
+msgid "Blue"
+msgstr "น้ำเงิน"
+
+msgid "Black"
+msgstr "ดำ"

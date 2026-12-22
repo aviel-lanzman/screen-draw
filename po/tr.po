@@ -1,0 +1,39 @@
+# Screen Draw translation: tr
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: screen-draw\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Draw"
+msgstr "Çiz"
+
+msgid "Pen"
+msgstr "Kalem"
+
+msgid "Arrow"
+msgstr "Ok"
+
+msgid "Rectangle"
+msgstr "Dikdörtgen"
+
+msgid "Highlighter"
+msgstr "Vurgulayıcı"
+
+msgid "Red"
+msgstr "Kırmızı"
+
+msgid "Yellow"
+msgstr "Sarı"
+
+msgid "Green"
+msgstr "Yeşil"
+
+msgid "Blue"
+msgstr "Mavi"
+
+msgid "Black"
+msgstr "Siyah"

@@ -1,0 +1,39 @@
+# Screen Draw translation: sv
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: screen-draw\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Draw"
+msgstr "Rita"
+
+msgid "Pen"
+msgstr "Penna"
+
+msgid "Arrow"
+msgstr "Pil"
+
+msgid "Rectangle"
+msgstr "Rektangel"
+
+msgid "Highlighter"
+msgstr "Överstrykningspenna"
+
+msgid "Red"
+msgstr "Röd"
+
+msgid "Yellow"
+msgstr "Gul"
+
+msgid "Green"
+msgstr "Grön"
+
+msgid "Blue"
+msgstr "Blå"
+
+msgid "Black"
+msgstr "Svart"

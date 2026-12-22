@@ -1,0 +1,39 @@
+# Screen Draw translation: hu
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: screen-draw\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Draw"
+msgstr "Rajzolás"
+
+msgid "Pen"
+msgstr "Toll"
+
+msgid "Arrow"
+msgstr "Nyíl"
+
+msgid "Rectangle"
+msgstr "Téglalap"
+
+msgid "Highlighter"
+msgstr "Szövegkiemelő"
+
+msgid "Red"
+msgstr "Piros"
+
+msgid "Yellow"
+msgstr "Sárga"
+
+msgid "Green"
+msgstr "Zöld"
+
+msgid "Blue"
+msgstr "Kék"
+
+msgid "Black"
+msgstr "Fekete"

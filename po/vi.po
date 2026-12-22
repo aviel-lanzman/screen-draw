@@ -1,0 +1,39 @@
+# Screen Draw translation: vi
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: screen-draw\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Draw"
+msgstr "Vẽ"
+
+msgid "Pen"
+msgstr "Bút"
+
+msgid "Arrow"
+msgstr "Mũi tên"
+
+msgid "Rectangle"
+msgstr "Hình chữ nhật"
+
+msgid "Highlighter"
+msgstr "Bút đánh dấu"
+
+msgid "Red"
+msgstr "Đỏ"
+
+msgid "Yellow"
+msgstr "Vàng"
+
+msgid "Green"
+msgstr "Xanh lá"
+
+msgid "Blue"
+msgstr "Xanh dương"
+
+msgid "Black"
+msgstr "Đen"

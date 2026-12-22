@@ -1,0 +1,39 @@
+# Screen Draw translation: hi
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: screen-draw\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Draw"
+msgstr "चित्र बनाएँ"
+
+msgid "Pen"
+msgstr "पेन"
+
+msgid "Arrow"
+msgstr "तीर"
+
+msgid "Rectangle"
+msgstr "आयत"
+
+msgid "Highlighter"
+msgstr "हाइलाइटर"
+
+msgid "Red"
+msgstr "लाल"
+
+msgid "Yellow"
+msgstr "पीला"
+
+msgid "Green"
+msgstr "हरा"
+
+msgid "Blue"
+msgstr "नीला"
+
+msgid "Black"
+msgstr "काला"

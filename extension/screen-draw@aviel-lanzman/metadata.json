@@ -2,6 +2,7 @@
   "uuid": "screen-draw@aviel-lanzman",
   "name": "Screen Draw",
   "description": "Adds drawing to the built-in screenshot UI (Print Screen): pen, arrow, rectangle and highlighter. The saved screenshot contains the drawings.",
+  "gettext-domain": "screen-draw@aviel-lanzman",
   "shell-version": [
     "50"
   ],

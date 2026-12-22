@@ -3,15 +3,26 @@
 import Clutter from 'gi://Clutter';
 import St from 'gi://St';
 
+import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
+
 import {COLORS, TOOLS} from './strokes.js';
 
-// Tooltips are in Hebrew (owner's language); glyphs avoid depending on icon-theme names.
+// Names are translated when the toolbar is built (the gettext domain is only known once the extension is
+// loaded); glyphs avoid depending on icon-theme names.
 const TOOL_BUTTONS = [
-    [TOOLS.PEN, '✎', 'עט'],
-    [TOOLS.ARROW, '↗', 'חץ'],
-    [TOOLS.RECT, '▭', 'מלבן'],
-    [TOOLS.HIGHLIGHTER, '▬', 'מרקר'],
+    [TOOLS.PEN, '✎', () => _('Pen')],
+    [TOOLS.ARROW, '↗', () => _('Arrow')],
+    [TOOLS.RECT, '▭', () => _('Rectangle')],
+    [TOOLS.HIGHLIGHTER, '▬', () => _('Highlighter')],
 ];
+
+const COLOR_NAMES = {
+    red: () => _('Red'),
+    yellow: () => _('Yellow'),
+    green: () => _('Green'),
+    blue: () => _('Blue'),
+    black: () => _('Black'),
+};
 
 function makeButton(label, styleClass, accessibleName) {
     return new St.Button({
@@ -48,14 +59,14 @@ export function createToolbar(layer, onToggle) {
         x_align: Clutter.ActorAlign.CENTER,
     });
 
-    const toggle = makeButton('✏ ציור', 'screen-draw-toggle', 'ציור');
+    const toggle = makeButton(`✏ ${_('Draw')}`, 'screen-draw-toggle', _('Draw'));
     row.add_child(toggle);
 
     const tools = new St.BoxLayout({style_class: 'screen-draw-tools', visible: false});
     row.add_child(tools);
 
     const toolButtons = radioGroup(
-        TOOL_BUTTONS.map(([tool, glyph, name]) => [tool, makeButton(glyph, 'screen-draw-tool', name)]),
+        TOOL_BUTTONS.map(([tool, glyph, name]) => [tool, makeButton(glyph, 'screen-draw-tool', name())]),
         tool => (layer.tool = tool));
     toolButtons.get(layer.tool).checked = true;
     for (const button of toolButtons.values())
@@ -63,7 +74,7 @@ export function createToolbar(layer, onToggle) {
 
     const colorButtons = radioGroup(
         Object.entries(COLORS).map(([name, [r, g, b]]) => {
-            const button = makeButton('', 'screen-draw-color', name);
+            const button = makeButton('', 'screen-draw-color', COLOR_NAMES[name]());
             button.style = `background-color: rgb(${[r, g, b].map(c => Math.round(c * 255)).join(',')});`;
             return [name, button];
         }),

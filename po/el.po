@@ -1,0 +1,39 @@
+# Screen Draw translation: el
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: screen-draw\n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Draw"
+msgstr "Σχεδίαση"
+
+msgid "Pen"
+msgstr "Στυλό"
+
+msgid "Arrow"
+msgstr "Βέλος"
+
+msgid "Rectangle"
+msgstr "Ορθογώνιο"
+
+msgid "Highlighter"
+msgstr "Μαρκαδόρος"
+
+msgid "Red"
+msgstr "Κόκκινο"
+
+msgid "Yellow"
+msgstr "Κίτρινο"
+
+msgid "Green"
+msgstr "Πράσινο"
+
+msgid "Blue"
+msgstr "Μπλε"
+
+msgid "Black"
+msgstr "Μαύρο"

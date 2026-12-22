@@ -1,0 +1,39 @@
+# Screen Draw translation: zh_CN
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: screen-draw\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Draw"
+msgstr "绘图"
+
+msgid "Pen"
+msgstr "画笔"
+
+msgid "Arrow"
+msgstr "箭头"
+
+msgid "Rectangle"
+msgstr "矩形"
+
+msgid "Highlighter"
+msgstr "荧光笔"
+
+msgid "Red"
+msgstr "红色"
+
+msgid "Yellow"
+msgstr "黄色"
+
+msgid "Green"
+msgstr "绿色"
+
+msgid "Blue"
+msgstr "蓝色"
+
+msgid "Black"
+msgstr "黑色"

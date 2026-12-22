@@ -1,0 +1,39 @@
+# Screen Draw translation: ro
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: screen-draw\n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Draw"
+msgstr "Desenează"
+
+msgid "Pen"
+msgstr "Pix"
+
+msgid "Arrow"
+msgstr "Săgeată"
+
+msgid "Rectangle"
+msgstr "Dreptunghi"
+
+msgid "Highlighter"
+msgstr "Evidențiator"
+
+msgid "Red"
+msgstr "Roșu"
+
+msgid "Yellow"
+msgstr "Galben"
+
+msgid "Green"
+msgstr "Verde"
+
+msgid "Blue"
+msgstr "Albastru"
+
+msgid "Black"
+msgstr "Negru"

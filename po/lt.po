@@ -1,0 +1,39 @@
+# Screen Draw translation: lt
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: screen-draw\n"
+"Language: lt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Draw"
+msgstr "Piešti"
+
+msgid "Pen"
+msgstr "Rašiklis"
+
+msgid "Arrow"
+msgstr "Rodyklė"
+
+msgid "Rectangle"
+msgstr "Stačiakampis"
+
+msgid "Highlighter"
+msgstr "Žymeklis"
+
+msgid "Red"
+msgstr "Raudona"
+
+msgid "Yellow"
+msgstr "Geltona"
+
+msgid "Green"
+msgstr "Žalia"
+
+msgid "Blue"
+msgstr "Mėlyna"
+
+msgid "Black"
+msgstr "Juoda"

@@ -7,8 +7,9 @@ UUID="screen-draw@aviel-lanzman"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT="$ROOT/dist/$UUID.shell-extension.zip"
 
+node "$ROOT/extension/tools/compile-po.mjs"
 mkdir -p "$ROOT/dist"
 rm -f "$OUT"
 cd "$ROOT/extension/$UUID"
-zip -q -X "$OUT" metadata.json stylesheet.css LICENSE ./*.js
+zip -q -r -X "$OUT" metadata.json stylesheet.css LICENSE ./*.js locale
 echo "Wrote $OUT"

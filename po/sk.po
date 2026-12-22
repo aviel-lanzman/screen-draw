@@ -1,0 +1,39 @@
+# Screen Draw translation: sk
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: screen-draw\n"
+"Language: sk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Draw"
+msgstr "Kresliť"
+
+msgid "Pen"
+msgstr "Pero"
+
+msgid "Arrow"
+msgstr "Šípka"
+
+msgid "Rectangle"
+msgstr "Obdĺžnik"
+
+msgid "Highlighter"
+msgstr "Zvýrazňovač"
+
+msgid "Red"
+msgstr "Červená"
+
+msgid "Yellow"
+msgstr "Žltá"
+
+msgid "Green"
+msgstr "Zelená"
+
+msgid "Blue"
+msgstr "Modrá"
+
+msgid "Black"
+msgstr "Čierna"

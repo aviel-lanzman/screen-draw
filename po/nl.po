@@ -1,0 +1,39 @@
+# Screen Draw translation: nl
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: screen-draw\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Draw"
+msgstr "Tekenen"
+
+msgid "Pen"
+msgstr "Pen"
+
+msgid "Arrow"
+msgstr "Pijl"
+
+msgid "Rectangle"
+msgstr "Rechthoek"
+
+msgid "Highlighter"
+msgstr "Markeerstift"
+
+msgid "Red"
+msgstr "Rood"
+
+msgid "Yellow"
+msgstr "Geel"
+
+msgid "Green"
+msgstr "Groen"
+
+msgid "Blue"
+msgstr "Blauw"
+
+msgid "Black"
+msgstr "Zwart"

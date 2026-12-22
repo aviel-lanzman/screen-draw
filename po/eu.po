@@ -1,0 +1,39 @@
+# Screen Draw translation: eu
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: screen-draw\n"
+"Language: eu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Draw"
+msgstr "Marraztu"
+
+msgid "Pen"
+msgstr "Boligrafoa"
+
+msgid "Arrow"
+msgstr "Gezia"
+
+msgid "Rectangle"
+msgstr "Laukizuzena"
+
+msgid "Highlighter"
+msgstr "Margotzailea"
+
+msgid "Red"
+msgstr "Gorria"
+
+msgid "Yellow"
+msgstr "Horia"
+
+msgid "Green"
+msgstr "Berdea"
+
+msgid "Blue"
+msgstr "Urdina"
+
+msgid "Black"
+msgstr "Beltza"
