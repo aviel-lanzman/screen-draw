@@ -4,12 +4,12 @@ import Clutter from 'gi://Clutter';
 
 import {DrawLayer} from './drawLayer.js';
 import {createToolbar} from './toolbar.js';
-import {saveScreenshotWithDrawings} from './capture.js';
+import {captureRendered, renderWithDrawings} from './capture.js';
+import {createSaveState, runSave} from './saveFlow.js';
 
 export default class ScreenDrawExtension extends Extension {
     enable() {
         const ui = Main.screenshotUI;
-        this._ui = ui;
         this._signals = [];
         this._layer = new DrawLayer();
 
@@ -19,12 +19,18 @@ export default class ScreenDrawExtension extends Extension {
         this._toolbar = createToolbar(this._layer, active => this._layer.setActive(active));
         ui._panel.insert_child_below(this._toolbar.row, ui._bottomRowContainer);
 
-        const syncAvailability = () => this._toolbar.setAvailable(
-            ui._shotButton.checked && !ui._windowButton.checked);
+        const syncAvailability = () => {
+            const available = ui._shotButton.checked && !ui._windowButton.checked;
+            this._toolbar.setAvailable(available);
+            this._layer.actor.visible = available;
+        };
         for (const button of [ui._shotButton, ui._windowButton])
             this._connect(button, 'notify::checked', syncAvailability);
         syncAvailability();
 
+        // Monitor bins are rebuilt (and inserted below the primary bin) on monitor changes; stay under the panel.
+        this._connect(Main.layoutManager, 'monitors-changed',
+            () => ui.set_child_below_sibling(this._layer.actor, ui._primaryMonitorBin));
         this._connect(ui, 'closed', () => {
             this._toolbar.setActive(false);
             this._layer.clear();
@@ -33,22 +39,18 @@ export default class ScreenDrawExtension extends Extension {
 
         this._injections = new InjectionManager();
         const layer = this._layer;
+        const saveState = createSaveState();
         this._injections.overrideMethod(ui.constructor.prototype, '_saveScreenshot', original =>
-            async function (...args) {
-                const drawn = layer.hasStrokes &&
-                    (this._selectionButton.checked || this._screenButton.checked);
-                if (drawn) {
-                    try {
-                        const file = await saveScreenshotWithDrawings(this, layer);
-                        if (file) {
-                            this.emit('screenshot-taken', file);
-                            return;
-                        }
-                    } catch (e) {
-                        logError(e, 'Screen Draw: drawing capture failed, saving without drawings');
-                    }
-                }
-                await original.apply(this, args);
+            function (...args) {
+                return runSave(saveState, {
+                    wantsDrawing: () => layer.hasStrokes &&
+                        (this._selectionButton.checked || this._screenButton.checked),
+                    render: () => renderWithDrawings(this, layer),
+                    capture: captureRendered,
+                    stock: () => original.apply(this, args),
+                    emit: file => this.emit('screenshot-taken', file),
+                    logError,
+                });
             });
     }
 
@@ -62,7 +64,6 @@ export default class ScreenDrawExtension extends Extension {
         this._toolbar = null;
         this._layer?.destroy();
         this._layer = null;
-        this._ui = null;
     }
 
     _connect(object, signal, handler) {

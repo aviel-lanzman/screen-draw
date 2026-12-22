@@ -7,6 +7,7 @@ UUID="screen-draw@aviel-lanzman"
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$UUID"
 DEST="$HOME/.local/share/gnome-shell/extensions/$UUID"
 
+rm -rf "$DEST"
 mkdir -p "$DEST"
 cp -r "$SRC"/. "$DEST"/
 echo "Installed to $DEST"

@@ -1,4 +1,6 @@
 // Paints strokes onto a cairo context (St.DrawingArea repaint). Geometry comes from strokes.js.
+import Cairo from 'cairo';
+
 import {TOOLS, arrowHead, rectFromCorners} from './strokes.js';
 
 function tracePath(cr, stroke) {
@@ -12,8 +14,8 @@ function paintStroke(cr, stroke) {
     const [r, g, b] = stroke.color;
     cr.setSourceRGBA(r, g, b, stroke.alpha);
     cr.setLineWidth(stroke.width);
-    cr.setLineJoin(1); // Cairo.LineJoin.ROUND
-    cr.setLineCap(stroke.tool === TOOLS.HIGHLIGHTER ? 0 : 1); // BUTT : ROUND
+    cr.setLineJoin(Cairo.LineJoin.ROUND);
+    cr.setLineCap(stroke.tool === TOOLS.HIGHLIGHTER ? Cairo.LineCap.BUTT : Cairo.LineCap.ROUND);
 
     if (stroke.points.length === 1) {
         // Dot (pen click) is dropped by the stroke filter; nothing to paint for a lone point.
