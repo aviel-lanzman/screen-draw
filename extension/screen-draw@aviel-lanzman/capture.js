@@ -7,6 +7,8 @@ import Shell from 'gi://Shell';
 import {captureScreenshot} from 'resource:///org/gnome/shell/ui/screenshot.js';
 
 // Hides every child of the UI except the frozen screenshot and the drawing layer; returns a restore function.
+// Restore shows only GNOME's chrome containers again: the other children are tooltips, which show themselves
+// on hover, and one forced visible after its button lost hover would stay stuck on screen.
 // The caller decides when to restore: on success only once the UI has closed (restoring earlier makes the
 // panel flash back for the 200 ms fade-out), at once on failure.
 function hideChrome(ui, keep) {
@@ -15,8 +17,9 @@ function hideChrome(ui, keep) {
         child.visible = false;
     const cursorWasVisible = ui._cursor.visible;
     ui._cursor.visible = false; // the real pointer is composited by captureScreenshot, not baked in
+    const chrome = [ui._areaSelector, ui._primaryMonitorBin, ...ui._monitorBins];
     return () => {
-        for (const child of hidden)
+        for (const child of hidden.filter(actor => chrome.includes(actor)))
             child.visible = true;
         ui._cursor.visible = cursorWasVisible;
     };

@@ -43,6 +43,7 @@ export default class ScreenDrawExtension extends Extension {
         const layer = this._layer;
         const extension = this;
         const saveState = createSaveState();
+        const injections = this._injections; // tells a render that outlived disable() apart from a live one
         this._injections.overrideMethod(ui.constructor.prototype, '_saveScreenshot', original =>
             function (...args) {
                 return runSave(saveState, {
@@ -51,7 +52,11 @@ export default class ScreenDrawExtension extends Extension {
                     render: async () => {
                         extension._restoreChrome(); // a capture that never closed the UI must not stack hiding
                         const rendered = await renderWithDrawings(this, layer);
-                        extension._pendingRestore = rendered.restore;
+                        // Disabled or closed during the render: no later 'closed' is sure to come.
+                        if (extension._injections === injections && this.visible)
+                            extension._pendingRestore = rendered.restore;
+                        else
+                            rendered.restore();
                         return rendered;
                     },
                     capture: captureRendered,
@@ -60,9 +65,15 @@ export default class ScreenDrawExtension extends Extension {
                     logError,
                 });
             });
+        // Reopening during the close fade cancels it, so 'closed' never fires for that capture.
+        this._injections.overrideMethod(ui.constructor.prototype, 'open', original =>
+            function (...args) {
+                extension._restoreChrome();
+                return original.apply(this, args);
+            });
     }
 
-    // Chrome hidden for a drawn capture comes back when the UI has closed (or the extension goes away).
+    // Chrome hidden for a drawn capture comes back when the UI has closed or reopens (or the extension goes away).
     _restoreChrome() {
         const restore = this._pendingRestore;
         this._pendingRestore = null;
