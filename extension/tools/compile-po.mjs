@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Compiles po/<lang>.po into locale/<lang>/LC_MESSAGES/<uuid>.mo (msgfmt is not required), after checking
+// Compiles po/<lang>.po into locale/<lang>/LC_MESSAGES/<gettext-domain>.mo (msgfmt is not required), after checking
 // that every .po has every msgid of po/screen-draw.pot and that the .pot lists every _('...') of the sources.
 // Usage: node extension/tools/compile-po.mjs
 import {Buffer} from 'node:buffer';
@@ -15,34 +15,42 @@ const MO_TABLE_ENTRY_BYTES = 8; // length + offset
 
 const ESCAPES = {n: '\n', t: '\t', r: '\r', '"': '"', '\\': '\\'};
 
-function unquote(text, lineNo) {
-    const match = /^"(.*)"$/.exec(text);
+function unquote(text, where) {
+    const match = /^"((?:[^"\\]|\\.)*)"$/.exec(text);
     if (!match)
-        throw new Error(`line ${lineNo}: expected a quoted string, got ${text}`);
+        throw new Error(`${where}: expected a quoted string, got ${text}`);
     return match[1].replace(/\\(.)/g, (_all, ch) => {
         if (!(ch in ESCAPES))
-            throw new Error(`line ${lineNo}: unsupported escape \\${ch}`);
+            throw new Error(`${where}: unsupported escape \\${ch}`);
         return ESCAPES[ch];
     });
 }
 
 /**
  * Parses PO text into a Map msgid -> msgstr (header under ''). Fuzzy entries are skipped, plurals and
- * contexts are rejected because this extension uses neither.
+ * contexts are rejected because this extension uses neither. Malformed input throws `file:line: reason`.
  */
-export function parsePo(text) {
+export function parsePo(text, file) {
     const entries = new Map();
-    let current = null; // {msgid, msgstr, fuzzy, field}
+    const seen = new Set(); // every msgid, including the fuzzy ones that are not in `entries`
+    let current = null; // {msgid, msgstr, fuzzy, field, where}
     let fuzzy = false;
     const finish = () => {
-        if (current && current.msgstr !== null && !current.fuzzy)
+        if (!current)
+            return;
+        if (current.msgstr === null)
+            throw new Error(`${current.where}: msgid without msgstr`);
+        if (seen.has(current.msgid))
+            throw new Error(`${current.where}: duplicate msgid "${current.msgid}"`);
+        seen.add(current.msgid);
+        if (!current.fuzzy)
             entries.set(current.msgid, current.msgstr);
         current = null;
     };
 
     text.split('\n').forEach((raw, index) => {
         const line = raw.trim();
-        const lineNo = index + 1;
+        const where = `${file}:${index + 1}`;
         if (line === '') {
             finish();
             fuzzy = false;
@@ -54,26 +62,28 @@ export function parsePo(text) {
             return;
         }
         if (/^msgctxt\b|^msgid_plural\b|^msgstr\[/.test(line))
-            throw new Error(`line ${lineNo}: contexts and plurals are not supported`);
-        const keyword = /^(msgid|msgstr)\s+(".*")$/.exec(line);
+            throw new Error(`${where}: contexts and plurals are not supported`);
+        const keyword = /^(msgid|msgstr)\s+(".*)$/.exec(line);
         if (keyword) {
-            const value = unquote(keyword[2], lineNo);
+            const value = unquote(keyword[2], where);
             if (keyword[1] === 'msgid') {
                 finish();
-                current = {msgid: value, msgstr: null, fuzzy, field: 'msgid'};
+                current = {msgid: value, msgstr: null, fuzzy, field: 'msgid', where};
             } else {
                 if (!current)
-                    throw new Error(`line ${lineNo}: msgstr without msgid`);
+                    throw new Error(`${where}: msgstr without msgid`);
+                if (current.msgstr !== null)
+                    throw new Error(`${where}: second msgstr for one msgid`);
                 current.msgstr = value;
                 current.field = 'msgstr';
             }
             return;
         }
         if (line.startsWith('"') && current) {
-            current[current.field] += unquote(line, lineNo);
+            current[current.field] += unquote(line, where);
             return;
         }
-        throw new Error(`line ${lineNo}: cannot parse ${line}`);
+        throw new Error(`${where}: cannot parse ${line}`);
     });
     finish();
     return entries;
@@ -124,10 +134,11 @@ export function sourceMsgids(sourceText) {
 
 function main() {
     const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-    const uuid = 'screen-draw@aviel-lanzman';
-    const extDir = path.join(root, 'extension', uuid);
+    const extDir = path.join(root, 'extension', 'screen-draw@aviel-lanzman');
+    const metadata = JSON.parse(fs.readFileSync(path.join(extDir, 'metadata.json'), 'utf8'));
+    const domain = metadata['gettext-domain'] ?? metadata.uuid; // GNOME's own fallback
     const poDir = path.join(root, 'po');
-    const pot = parsePo(fs.readFileSync(path.join(poDir, 'screen-draw.pot'), 'utf8'));
+    const pot = parsePo(fs.readFileSync(path.join(poDir, 'screen-draw.pot'), 'utf8'), 'screen-draw.pot');
 
     const errors = [];
     const used = new Set(fs.readdirSync(extDir).filter(f => f.endsWith('.js'))
@@ -140,7 +151,7 @@ function main() {
     const compiled = [];
     for (const file of fs.readdirSync(poDir).filter(f => f.endsWith('.po')).sort()) {
         const lang = file.slice(0, -'.po'.length);
-        const po = parsePo(fs.readFileSync(path.join(poDir, file), 'utf8'));
+        const po = parsePo(fs.readFileSync(path.join(poDir, file), 'utf8'), file);
         for (const msgid of missingMsgids(pot, po))
             errors.push(`${file}: no translation for "${msgid}"`);
         compiled.push([lang, po]);
@@ -154,7 +165,7 @@ function main() {
     for (const [lang, po] of compiled) {
         const dir = path.join(extDir, 'locale', lang, 'LC_MESSAGES');
         fs.mkdirSync(dir, {recursive: true});
-        fs.writeFileSync(path.join(dir, `${uuid}.mo`), buildMo(po));
+        fs.writeFileSync(path.join(dir, `${domain}.mo`), buildMo(po));
     }
     console.log(`Compiled ${compiled.length} languages`);
 }
