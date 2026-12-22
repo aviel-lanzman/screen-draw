@@ -20,7 +20,7 @@ Ctrl+Z removes the last stroke. Save or copy as usual: the drawings are included
 UI strings are English in the source (`_('...')`) and translated through gettext. To add a language: copy
 `po/screen-draw.pot` to `po/<lang>.po`, translate every `msgstr`, then run `node extension/tools/compile-po.mjs`
 (it checks that no string is missing and writes the `.mo` files; `pack.sh` and `install.sh` run it too).
-Shipped: ar bg ca cs da de el es et eu fa fi fr gl he hi hr hu id it ja ko lt lv nb nl pl pt pt_BR ro ru sk sl sr sv th tr uk vi zh_CN zh_TW.
+Each shipped language is one `po/<lang>.po`.
 
 ## Develop
 - Lint: `npx eslint extension/`

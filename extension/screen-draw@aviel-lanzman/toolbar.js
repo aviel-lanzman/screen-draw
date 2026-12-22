@@ -16,14 +16,6 @@ const TOOL_BUTTONS = [
     [TOOLS.HIGHLIGHTER, '▬', () => _('Highlighter')],
 ];
 
-const COLOR_NAMES = {
-    red: () => _('Red'),
-    yellow: () => _('Yellow'),
-    green: () => _('Green'),
-    blue: () => _('Blue'),
-    black: () => _('Black'),
-};
-
 function makeButton(label, styleClass, accessibleName) {
     return new St.Button({
         style_class: styleClass,
@@ -74,7 +66,8 @@ export function createToolbar(layer, onToggle) {
 
     const colorButtons = radioGroup(
         Object.entries(COLORS).map(([name, [r, g, b]]) => {
-            const button = makeButton('', 'screen-draw-color', COLOR_NAMES[name]());
+            // The msgid is the capitalised key of COLORS; compilePo.test.js checks the .pot lists each one.
+            const button = makeButton('', 'screen-draw-color', _(name[0].toUpperCase() + name.slice(1)));
             button.style = `background-color: rgb(${[r, g, b].map(c => Math.round(c * 255)).join(',')});`;
             return [name, button];
         }),
