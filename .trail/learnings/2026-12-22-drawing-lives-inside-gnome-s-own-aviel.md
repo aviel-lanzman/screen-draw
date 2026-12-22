@@ -7,6 +7,8 @@ id: l-02981297
 scope: repo
 status: active
 src: agent
+touches:
+  - extension/pack.sh
 ---
 
 ## Decided
@@ -23,3 +25,6 @@ The owner wants to draw in the screenshot UI that the Print Screen key opens (ar
 - A new extension on Wayland loads only after log out/in.
 
 In the code: extension/screen-draw@aviel-lanzman/ (extension.js, capture.js, drawLayer.js). Headless test shell: GSETTINGS_BACKEND=memory dbus-run-session -- gnome-shell --headless --wayland --no-x11 --unsafe-mode --virtual-monitor 1280x800 (run via heavy run); mutter-devkit is not installed, so --devkit does not work here.
+On GNOME Shell 50.1, `gnome-extensions pack` segfaults (exit 139) whenever `--extra-source` is passed, and this extension has six extra JS modules plus LICENSE. So the upload zip for extensions.gnome.org is built with plain `zip`, with the runtime files only at the zip root (no tests, eslint or node files).
+
+In the code: extension/pack.sh (also `npm run pack`) writes dist/screen-draw@aviel-lanzman.shell-extension.zip.
