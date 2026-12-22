@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // The "draw" toggle and the tool/color row, placed in the screenshot UI panel.
 import Clutter from 'gi://Clutter';
 import St from 'gi://St';

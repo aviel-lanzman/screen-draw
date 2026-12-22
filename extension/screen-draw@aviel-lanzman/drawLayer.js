@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // The drawing layer: a stage-sized St.DrawingArea that records pointer strokes and paints them.
 import Clutter from 'gi://Clutter';
 import St from 'gi://St';

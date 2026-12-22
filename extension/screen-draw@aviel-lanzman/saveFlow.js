@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // The save/fallback decision of the drawn capture, free of GNOME imports so node can test it.
 // Rules: stock path only when rendering the drawn stage fails (nothing was written yet); once the
 // capture has started, errors are only logged, because the stock path would write a second file

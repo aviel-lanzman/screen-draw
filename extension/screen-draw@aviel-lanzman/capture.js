@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // Capture with drawings: re-captures the stage (frozen screenshot + drawing layer, no UI chrome)
 // and hands that texture to GNOME's own captureScreenshot, so file, clipboard and notification
 // stay exactly the stock behaviour.

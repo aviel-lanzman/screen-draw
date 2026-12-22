@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "pack": "bash extension/pack.sh",
     "lint": "eslint extension/",
     "test": "node --test extension/tests/"
   },

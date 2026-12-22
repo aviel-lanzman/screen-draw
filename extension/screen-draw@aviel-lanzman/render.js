@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // Paints strokes onto a cairo context (St.DrawingArea repaint). Geometry comes from strokes.js.
 import Cairo from 'cairo';
 

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // Pure stroke model: no GNOME imports, so it can be unit-tested with `node --test`.
 // All coordinates are stage coordinates in logical pixels.
 
