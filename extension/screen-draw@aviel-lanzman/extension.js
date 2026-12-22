@@ -33,6 +33,7 @@ export default class ScreenDrawExtension extends Extension {
         this._connect(Main.layoutManager, 'monitors-changed',
             () => ui.set_child_below_sibling(this._layer.actor, ui._primaryMonitorBin));
         this._connect(ui, 'closed', () => {
+            this._restoreChrome();
             this._toolbar.setActive(false);
             this._layer.clear();
         });
@@ -40,13 +41,19 @@ export default class ScreenDrawExtension extends Extension {
 
         this._injections = new InjectionManager();
         const layer = this._layer;
+        const extension = this;
         const saveState = createSaveState();
         this._injections.overrideMethod(ui.constructor.prototype, '_saveScreenshot', original =>
             function (...args) {
                 return runSave(saveState, {
                     wantsDrawing: () => layer.hasStrokes &&
                         (this._selectionButton.checked || this._screenButton.checked),
-                    render: () => renderWithDrawings(this, layer),
+                    render: async () => {
+                        extension._restoreChrome(); // a capture that never closed the UI must not stack hiding
+                        const rendered = await renderWithDrawings(this, layer);
+                        extension._pendingRestore = rendered.restore;
+                        return rendered;
+                    },
                     capture: captureRendered,
                     stock: () => original.apply(this, args),
                     emit: file => this.emit('screenshot-taken', file),
@@ -55,7 +62,15 @@ export default class ScreenDrawExtension extends Extension {
             });
     }
 
+    // Chrome hidden for a drawn capture comes back when the UI has closed (or the extension goes away).
+    _restoreChrome() {
+        const restore = this._pendingRestore;
+        this._pendingRestore = null;
+        restore?.();
+    }
+
     disable() {
+        this._restoreChrome();
         this._injections?.clear();
         this._injections = null;
         for (const [object, id] of this._signals ?? [])
