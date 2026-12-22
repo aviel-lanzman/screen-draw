@@ -1,0 +1,7 @@
+{
+  "uuid": "screen-draw@aviel-lanzman",
+  "name": "Screen Draw",
+  "description": "Draw on the built-in screenshot UI (Print Screen): pen, arrow, rectangle and highlighter. The saved screenshot contains the drawings.",
+  "shell-version": ["50"],
+  "version": 1
+}

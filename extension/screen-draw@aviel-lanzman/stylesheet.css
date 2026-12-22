@@ -1,0 +1,37 @@
+.screen-draw-row {
+    spacing: 12px;
+    padding-bottom: 6px;
+}
+
+.screen-draw-tools {
+    spacing: 6px;
+}
+
+.screen-draw-toggle,
+.screen-draw-tool {
+    color: white;
+    background-color: rgba(255, 255, 255, 0.12);
+    border-radius: 99px;
+    padding: 4px 14px;
+}
+
+.screen-draw-toggle:hover,
+.screen-draw-tool:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+}
+
+.screen-draw-toggle:checked,
+.screen-draw-tool:checked {
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+.screen-draw-color {
+    width: 22px;
+    height: 22px;
+    border-radius: 99px;
+    border: 2px solid transparent;
+}
+
+.screen-draw-color:checked {
+    border-color: white;
+}

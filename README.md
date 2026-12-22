@@ -29,3 +29,15 @@ Limits: multi-monitor is not handled (the whole capture is fitted into one windo
 
 ## Develop
 `ruff check .`, `ruff format --check .`, `pytest -q tests`
+
+## GNOME extension: draw in the built-in screenshot UI
+
+`extension/screen-draw@aviel-lanzman/` adds a draw mode to GNOME's own screenshot UI (Print Screen). Select an
+area as usual, press the draw button in the panel, pick pen / arrow / rectangle / highlighter and a color, draw
+(Ctrl+Z undoes the last stroke), then capture. GNOME saves the normal file in `~/Pictures/Screenshots` and the
+clipboard, with the drawings included. Draw mode is available for area and screen capture, not window or screen
+recording. Targets GNOME Shell 50.
+
+- Install: `extension/install.sh`, then log out and in, then `gnome-extensions enable screen-draw@aviel-lanzman`.
+- Lint: `npm install && npx eslint extension/`
+- Tests (stroke geometry): `node --test extension/tests/`

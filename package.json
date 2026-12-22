@@ -1,0 +1,13 @@
+{
+  "name": "screen-draw-extension-lint",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "eslint extension/",
+    "test": "node --test extension/tests/"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "eslint": "^9.0.0"
+  }
+}
